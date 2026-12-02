@@ -2448,6 +2448,21 @@ footer {
   }
 }
 
+/* The email address in the contact rows.
+
+   It was break-words, which is overflow-wrap: break-word, and that breaks a
+   word only once it would overflow the line it is on -- it does not change
+   what the element reports as its narrowest possible width. So
+   niteshacars045@gmail.com, one unbreakable token, still asked the row for
+   its full width: the card came out 325px wide inside a 320px screen and the
+   contact page scrolled sideways on anything that narrow.
+
+   `anywhere` is the one that counts for intrinsic sizing. The address wraps
+   onto two lines at 320px and the row fits. */
+.contact-value {
+  overflow-wrap: anywhere;
+}
+
 /* ---------------------------------------------------------------------------
    The tariff table, and the cards it becomes.
    --------------------------------------------------------------------------- */

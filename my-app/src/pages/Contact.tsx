@@ -44,7 +44,7 @@ function Way({
         <span className="block text-xs font-semibold tracking-wide text-ink-faint uppercase">
           {label}
         </span>
-        <span className="mt-0.5 block font-semibold break-words text-navy">{children}</span>
+        <span className="contact-value mt-0.5 block font-semibold text-navy">{children}</span>
       </span>
     </>
   );
