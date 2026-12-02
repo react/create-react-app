@@ -97,8 +97,8 @@ export function Hero() {
             everything in the left column -- on the device most likely to want
             it. On a desktop the points return to under the words, where the
             card has room beside both. */}
-        <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-9">
-          <div className="hero-col lg:col-span-7 lg:col-start-1 lg:row-start-1">
+        <div className="grid items-start gap-8 md:grid-cols-12 md:gap-x-8 md:gap-y-7 lg:gap-x-12 lg:gap-y-9">
+          <div className="hero-col md:col-span-7 md:col-start-1 md:row-start-1">
             <p data-hero-item="" style={{ ['--hero-delay' as string]: '40ms' }} className="hero-eyebrow eyebrow-gold mb-3 inline-flex items-center gap-2 rounded-full border border-gold/35 bg-gold/10 px-3.5 py-1.5 text-[11px]">
               {h.eyebrow}
             </p>
@@ -187,7 +187,7 @@ export function Hero() {
               things asking at once, and of the two it is the chooser that
               answers the question somebody arrives with. The form is wider
               down there and still above the fold on a laptop. */}
-          <div data-hero-item="" style={{ ['--hero-delay' as string]: '300ms' }} className="lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1">
+          <div data-hero-item="" style={{ ['--hero-delay' as string]: '300ms' }} className="md:col-span-5 md:col-start-8 md:row-span-2 md:row-start-1">
             <Chooser />
           </div>
 
@@ -198,7 +198,7 @@ export function Hero() {
               they are not read. A badge is read, because there is nothing in
               it to skip: a tick and two or three words. The words are still
               the panel's. */}
-          <ul data-hero-item="" style={{ ['--hero-delay' as string]: '420ms' }} className="hero-promises flex flex-wrap gap-2.5 lg:col-span-7 lg:col-start-1 lg:row-start-2">
+          <ul data-hero-item="" style={{ ['--hero-delay' as string]: '420ms' }} className="hero-promises flex flex-wrap gap-2.5 md:col-span-7 md:col-start-1 md:row-start-2">
             {h.points.map((p) => (
               <li key={p} className="hero-chip inline-flex items-center gap-2 rounded-full border border-gold/30 bg-white/[0.08] py-2 pr-4 pl-2.5 text-[13px] font-semibold text-white sm:text-sm">
                 <span aria-hidden="true" className="hero-chip-tick grid size-5 shrink-0 place-items-center rounded-full bg-gold/20 text-gold-light">

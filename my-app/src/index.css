@@ -2547,6 +2547,27 @@ footer {
    nothing moving under the pointer reads as a list of facts.
 --------------------------------------------------------------------------- */
 
+/* The chooser's tiles, one per row on a tablet.
+
+   The card is 359px wide on a laptop and its two middle tiles are 155px each,
+   which is tight but reads. Beside the words on a tablet the card is 275px and
+   those tiles would be 114px -- a line of type per word. One per row gives each
+   of them 239px instead, which is wider than any of them gets on a laptop.
+
+   grid-column has to be reset with the column count. The two lead tiles carry
+   col-span-2, and `span 2` in a one-column grid does not clamp -- it creates a
+   second, implicit column and puts the tile in it, which is how the four of
+   them ended up side by side as slivers the first time I tried this. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .chooser-card > ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chooser-card > ul > li {
+    grid-column: 1 / -1;
+  }
+}
+
 .chooser-card {
   border: 1px solid rgba(255, 170, 0, 0.22);
 }
