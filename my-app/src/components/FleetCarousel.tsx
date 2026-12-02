@@ -58,7 +58,6 @@ export function FleetCarousel({ cars, moreHref, moreLabel }: FleetCarouselProps)
   // The keyboard focus is inside it. Not the mouse: see the note on the
   // timer below.
   const [held, setHeld] = useState(false);
-  const [tall, setTall] = useState<number>();
   const frame = useRef<HTMLDivElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const count = cars.length;
@@ -72,38 +71,23 @@ export function FleetCarousel({ cars, moreHref, moreLabel }: FleetCarouselProps)
   }, []);
 
   /*
-   * The stage is as tall as the tallest card, measured rather than guessed.
+   * The stage's height is not set here any more. It used to be measured from
+   * the tallest card and written back as an inline height, and that could not
+   * work: the card is h-full of the slide, the slide takes its height from the
+   * stage, and the stage was taking its height from the card. Once a number
+   * had been set, offsetHeight only ever reported that number back, so the
+   * first measurement -- taken before anything had settled -- was the last.
    *
-   * It was a number in the markup, and the number was wrong for data that
-   * had not been tried: a car whose name wraps to two lines makes a card
-   * 579px tall, the stage was 576, and the three pixels that stuck out sat
-   * on the row of dots underneath. A rate with a monthly line does the same.
-   * Nothing in the panel stops either, so the height has to come from what
-   * is actually on screen.
+   * On a phone it settled 19px short. The cards came out at four different
+   * heights, the tallest one's content overflowed the box it was given, and
+   * that is exactly the complaint the measuring was added to fix: a card
+   * sitting on the row of dots underneath.
    *
-   * offsetHeight, not the bounding box: the cards behind are scaled down by
-   * a transform, and the box reports what was painted rather than what was
-   * laid out.
+   * The slides are stacked in one grid cell instead, so the row is as tall as
+   * the tallest card's own content and every card stretches to it. The
+   * browser does that at layout time, every time, with nothing to measure and
+   * nothing to go round in a circle. See .fleet-stage in index.css.
    */
-  useEffect(() => {
-    const el = frame.current;
-    if (!el) return;
-
-    const measure = () => {
-      let max = 0;
-      el.querySelectorAll<HTMLElement>('.fleet-slide > *').forEach((card) => {
-        max = Math.max(max, card.offsetHeight);
-      });
-      if (max > 0) setTall(max);
-    };
-
-    measure();
-    // Fonts arriving, a phone turning, the panel answering with a longer
-    // name than the one baked into the build -- all of them change it.
-    const watch = new ResizeObserver(measure);
-    el.querySelectorAll('.fleet-slide').forEach((slide) => watch.observe(slide));
-    return () => watch.disconnect();
-  }, [cars]);
 
   // Wrapping, so the arrows never dead-end and the fan always has something
   // in it on both sides.
@@ -239,12 +223,10 @@ export function FleetCarousel({ cars, moreHref, moreLabel }: FleetCarouselProps)
         onTouchEnd={onTouchEnd}
         onFocusCapture={() => setHeld(true)}
         onBlurCapture={() => setHeld(false)}
-        // The class is the floor for the first paint and for the prerendered
-        // HTML, where nothing has been measured yet; the measurement replaces
-        // it as soon as there is one. Generous on purpose: too tall for a
-        // moment is a gap, too short is a card sitting on the dots.
-        style={tall ? { height: tall } : undefined}
-        className="fleet-stage relative mx-auto flex h-[37rem] max-w-5xl items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+        // No height here, and none in the markup either: the grid in
+        // .fleet-stage takes it from the tallest card, which is correct on the
+        // first paint and in the prerendered HTML as well.
+        className="fleet-stage relative mx-auto max-w-5xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
       >
         {cars.map((car, i) => {
           const d = offsetOf(i);
@@ -266,7 +248,7 @@ export function FleetCarousel({ cars, moreHref, moreLabel }: FleetCarouselProps)
                 zIndex: WINGS + 1 - away,
                 transitionDuration: motion ? '450ms' : '0ms',
               }}
-              className="fleet-slide absolute w-[21rem] sm:w-[24rem]"
+              className="fleet-slide w-[21rem] sm:w-[24rem]"
             >
               <CarCard car={car} offstage={!here} />
             </div>

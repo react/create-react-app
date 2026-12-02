@@ -2350,6 +2350,20 @@ footer {
    for the whole fan, so the cards angle away from the same place. Per card it
    would give each its own, and the fan reads as six unrelated tilts. */
 .fleet-stage {
+  /* Every slide in the same cell, which is what makes the height correct.
+     The row is as tall as the tallest card's own content, and align-items
+     stretches the rest to match it -- so the cards stay a set, and the stage
+     fits them, at layout time, every time.
+
+     This replaced a measurement in the component that could not work: the
+     card is h-full of the slide, the slide took its height from the stage,
+     and the stage was measured from the card. On a phone it settled 19px
+     short of what the tallest card needed, and left the four of them at four
+     different heights. */
+  display: grid;
+  justify-items: center;
+  align-items: stretch;
+
   perspective: 1400px;
   perspective-origin: 50% 45%;
   /* The cards fanned out to the sides reach past the frame on purpose, and on
@@ -2368,6 +2382,11 @@ footer {
 }
 
 .fleet-slide {
+  /* Stacked rather than absolutely positioned. Absolute took them out of
+     flow, which is what left the stage with nothing to size itself from; in
+     one cell they still overlap, and the row can still see them. */
+  grid-area: 1 / 1;
+
   transform-style: preserve-3d;
   transition-property: transform, opacity;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
