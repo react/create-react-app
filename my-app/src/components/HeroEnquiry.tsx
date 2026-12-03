@@ -184,7 +184,11 @@ export function HeroEnquiry({
               <select id="heroCar" name="car" value={car}
                       onChange={(e) => setCar(e.target.value)}
                       className={`${box} pr-7`}>
-                <option value="">Any vehicle</option>
+                {/* The field is optional and sending it empty is fine --
+                    but "Any vehicle" read as an answer already given, so
+                    the list below it went unopened. A prompt gets it
+                    opened; nobody is stopped from leaving it alone. */}
+                <option value="">Choose vehicle</option>
                 {cars.map((c) => (
                   <option key={c.id} value={c.id}>{`${c.brand} ${c.name}`.trim()}</option>
                 ))}
