@@ -868,8 +868,12 @@ footer {
 /* A control whose whole face is an icon plate: the button is the hit area,
    the plate is what anybody sees. Lifting the plate rather than the button
    keeps the focus ring where the keyboard put it. */
+/* The two floating buttons sit over whatever happens to be scrolling past,
+ * so they need an edge of their own. The icons themselves are flat; this is
+ * the shadow a button casts, not a highlight painted on the icon. */
 .icon-btn3d svg {
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 6px 14px rgb(18 13 4 / 0.34));
 }
 
 .icon-btn3d:hover svg {

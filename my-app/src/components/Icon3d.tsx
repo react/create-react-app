@@ -1,26 +1,28 @@
-import { useId } from 'react';
-
 /**
- * The site's icons: a coloured plate with a mark on it.
+ * The site's icons: a solid tile with a mark on it.
  *
- * Every icon on the site was a hairline drawn in one colour, which is what an
- * icon set looks like when it is drawn a piece at a time in whatever component
- * needed one. Four of them on four coloured cards read as four smudges, and a
- * phone, a pin and an envelope in identical grey say nothing about which is
- * which before you read the line beside them.
+ * These were glossy plates -- a diagonal gradient, a white gloss across the
+ * top half, a rim inside the edge and a drop shadow under it. Four tricks to
+ * make a flat shape look like a physical object, which is the house style of
+ * about 2011 and reads today as stock art rather than as this business.
  *
- * So: one recipe, used everywhere the icon is big enough to carry it. A plate
- * with a diagonal gradient, a gloss across its top half, a shadow underneath
- * and a rim inside the edge -- the four things that make a flat shape read as
- * an object -- and the mark on top in white.
+ * Worse, it was hard to see. The mark was white on every plate, and white on
+ * the gold one measures 2.28 against its background -- under the 3 that any
+ * non-text graphic needs, and it showed: the phone and the pin were pale
+ * shapes you resolved from the label beside them rather than from the icon.
+ *
+ * So: one flat tile, one solid colour, and a mark chosen to be read against
+ * it -- dark on the light tiles, light on the dark ones, nothing below 4.2.
+ * The tile also has to be seen against the page, which is a second sum and
+ * a tighter one; TONES below carries both, measured rather than estimated.
  *
  * Drawn rather than fetched: the whole set is a few kilobytes of markup, it
  * stays sharp on any screen, and there is no request to fail. It is also why
  * every glyph here is stroked paths rather than a font -- a font is a
  * download, a fallback and a flash of nothing.
  *
- * Small controls keep their hairlines on purpose. A plate at sixteen pixels
- * is a coloured square with something indistinct on it; the chevron beside a
+ * Small controls keep their hairlines on purpose. A tile at sixteen pixels is
+ * a coloured square with something indistinct on it; the chevron beside a
  * menu and the tick inside a chip are clearer flat.
  */
 
@@ -38,48 +40,69 @@ export type Icon3dName =
   | 'arrow-up';
 
 /**
- * The plate's colours: the stops across it, the shadow it casts, and -- where
- * a brand's own gradient runs a particular way -- the corners it runs between.
+ * The colours a tile can be: the fill, and the mark drawn on it.
  *
- * Two stops is the house recipe. More than two is for a mark whose colour is
- * not ours to choose: Instagram's is five, from yellow at the bottom left
- * through orange and pink to blue at the top right, and anything else reads
- * as the wrong icon rather than as a design decision.
+ * A tile has to be seen against whatever is behind it, and this site has two
+ * backgrounds -- a near-white card and a near-black footer. That narrows the
+ * choice more than it sounds. A fill clears 3:1 against BOTH only when its
+ * relative luminance lands between about 0.135 and 0.23: bright gold sits at
+ * 0.52 and cream at 0.88, so both vanish on white, and the near-black navy
+ * vanishes on the footer. That is exactly what went wrong before -- the
+ * footer's mail icon was a dark plate on a dark band, a gold envelope
+ * floating in a hole where the other three had discs.
+ *
+ * So the tones come in two groups. Bronze, green and the brand pink and blue
+ * sit inside that band and are safe wherever they are dropped; gold, cream
+ * and navy are for a background the caller knows about. The footer asks for
+ * gold by name, because gold on near-black measures 9.3 and a bright gold
+ * disc is what that column should look like. Everything on a light page
+ * takes the defaults below, which are all in-band.
+ *
+ * Measured as tile against white card / against the dark footer, then the
+ * mark against its own tile:
+ *
+ *     bronze     #a35f1c   4.99 /  3.40    white mark   4.99
+ *     green      #128c3e   4.33 /  3.90    white mark   4.33
+ *     instagram  #d62976   4.73 /  2.77    white mark   4.73
+ *     facebook   #1877f2   4.23 /  3.19    white mark   4.23
+ *     gold       #ffb020   1.83 /  9.26    navy mark   10.01   dark only
+ *     cream      #fff3d6   1.12 / 14.21    gold mark    4.92   dark only
+ *     navy       #231a0d  15.86 /  1.12    gold mark   10.86   light only
+ *
+ * Instagram's five-stop gradient is its identity, but at 40px behind a white
+ * glyph it was a muddy smear; its pink alone is recognisable and legible.
  */
 const TONES = {
-  gold: { stops: ['#f6dc84', '#ee9900'], shadow: '#ee9900' },
-  bronze: { stops: ['#e6a860', '#a85f22'], shadow: '#a85f22' },
-  navy: { stops: ['#5a431a', '#1a1407'], shadow: '#1a1407' },
-  cream: { stops: ['#fffdf6', '#e8dcc4'], shadow: '#e8dcc4' },
-  green: { stops: ['#5ee08a', '#128c3e'], shadow: '#128c3e' },
-  plum: { stops: ['#d08bd6', '#7b2f86'], shadow: '#7b2f86' },
-  // Instagram's own, and running its own way: bottom left to top right.
-  instagram: {
-    stops: ['#feda75', '#fa7e1e', '#d62976', '#962fbf', '#4f5bd5'],
-    shadow: '#962fbf',
-    // The shadow of a five-stop plate takes its colour from the middle,
-    // because neither end is what the eye reads the plate as.
-    line: [0.1, 1, 0.9, 0] as const,
-  },
-  // Facebook's blue, for the same reason.
-  facebook: { stops: ['#3b8bf5', '#1877f2'], shadow: '#0b4ea2' },
+  gold: { tile: '#ffb020', ink: '#1a1407' },
+  bronze: { tile: '#a35f1c', ink: '#ffffff' },
+  navy: { tile: '#231a0d', ink: '#ffc53d' },
+  cream: { tile: '#fff3d6', ink: '#9a5b00' },
+  green: { tile: '#128c3e', ink: '#ffffff' },
+  instagram: { tile: '#d62976', ink: '#ffffff' },
+  facebook: { tile: '#1877f2', ink: '#ffffff' },
 } as const;
 
 export type Icon3dTone = keyof typeof TONES;
 
-/** Which plate each mark sits on unless the caller says otherwise. */
+/**
+ * Which tile each mark sits on unless the caller says otherwise.
+ *
+ * These are the in-band tones, because most of these icons are drawn on a
+ * light page and a default that only works on one background is a trap for
+ * the next person who uses one. The footer passes `tone` for its dark column.
+ */
 const DEFAULT_TONE: Record<Icon3dName, Icon3dTone> = {
-  phone: 'gold',
+  phone: 'bronze',
   whatsapp: 'green',
-  mail: 'navy',
+  mail: 'bronze',
   pin: 'bronze',
   instagram: 'instagram',
   facebook: 'facebook',
-  shield: 'gold',
+  shield: 'bronze',
   drop: 'bronze',
-  people: 'navy',
-  car: 'cream',
-  'arrow-up': 'navy',
+  people: 'bronze',
+  car: 'bronze',
+  'arrow-up': 'bronze',
 };
 
 /** The mark itself, drawn in a 24-unit box and scaled onto the plate. */
@@ -169,11 +192,6 @@ const GLYPHS: Record<Icon3dName, React.ReactNode> = {
   ),
 };
 
-/** The mark is white on every plate but the pale ones. */
-const INK: Partial<Record<Icon3dTone, string>> = {
-  cream: '#9a5b00',
-};
-
 export function Icon3d({
   name,
   size = 44,
@@ -182,22 +200,15 @@ export function Icon3d({
   className,
 }: {
   name: Icon3dName;
-  /** Rendered edge to edge, shadow included. */
+  /** Rendered edge to edge. */
   size?: number;
   tone?: Icon3dTone;
   /** A disc, or a rounded square the way an app icon is drawn. */
   shape?: 'round' | 'square';
   className?: string;
 }) {
-  // One set of gradient ids per instance: six plates all defining #plate would
-  // every one of them paint with whichever definition the browser read last.
-  const uid = useId().replace(/:/g, '');
   const key = tone ?? DEFAULT_TONE[name];
-  const plate: { stops: readonly string[]; shadow: string; line?: readonly number[] } = TONES[key];
-  const { stops, shadow } = plate;
-  // Top left to bottom right unless the brand's own gradient runs elsewhere.
-  const [x1, y1, x2, y2] = plate.line ?? [0.15, 0, 0.85, 1];
-  const ink = INK[key] ?? '#fff';
+  const { tile, ink } = TONES[key];
 
   return (
     <svg
@@ -208,58 +219,25 @@ export function Icon3d({
       aria-hidden="true"
       focusable="false"
     >
-      <defs>
-        <linearGradient id={`plate-${uid}`} x1={x1} y1={y1} x2={x2} y2={y2}>
-          {stops.map((colour, i) => (
-            <stop
-              key={colour}
-              offset={`${Math.round((i / (stops.length - 1)) * 100)}%`}
-              stopColor={colour}
-            />
-          ))}
-        </linearGradient>
-        {/* The gloss: bright at the top edge, gone by the middle. */}
-        <linearGradient id={`gloss-${uid}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#fff" stopOpacity="0.5" />
-          <stop offset="100%" stopColor="#fff" stopOpacity="0" />
-        </linearGradient>
-        <filter id={`drop-${uid}`} x="-30%" y="-20%" width="160%" height="160%">
-          <feDropShadow dx="0" dy="2" stdDeviation="2.2" floodColor={shadow} floodOpacity="0.45" />
-        </filter>
-      </defs>
+      {shape === 'round' ? (
+        <circle cx="24" cy="24" r="23" fill={tile} />
+      ) : (
+        <rect x="1" y="1" width="46" height="46" rx="14" fill={tile} />
+      )}
 
-      <g filter={`url(#drop-${uid})`}>
-        {shape === 'round' ? (
-          <>
-            <circle cx="24" cy="23" r="21" fill={`url(#plate-${uid})`} />
-            {/* The rim, inside the edge: light at the top, where the light is. */}
-            <circle cx="24" cy="23" r="20" fill="none" stroke="#fff" strokeOpacity="0.28" />
-            <ellipse cx="24" cy="15" rx="18" ry="12" fill={`url(#gloss-${uid})`} />
-          </>
-        ) : (
-          <>
-            <rect x="3" y="2" width="42" height="42" rx="13" fill={`url(#plate-${uid})`} />
-            <rect
-              x="4"
-              y="3"
-              width="40"
-              height="40"
-              rx="12"
-              fill="none"
-              stroke="#fff"
-              strokeOpacity="0.28"
-            />
-            <rect x="5" y="4" width="38" height="20" rx="11" fill={`url(#gloss-${uid})`} />
-          </>
-        )}
-      </g>
+      {/* The mark, drawn in a 24-unit box and set on the middle of the tile.
+          Scaled up from the old plate: the glyph used to sit in 24 of 48 units
+          with the rest given over to gloss and shadow, and at the 38px these
+          are usually drawn that left the mark 19px across. 1.2 puts it at 23,
+          which is the difference between reading the shape and guessing it.
 
-      {/* The mark, drawn in a 24-unit box and set on the middle of the plate. */}
+          2 rather than 1.7 for the same reason. The stroke is scaled with the
+          glyph, so it is specified as if the box were still 24 wide. */}
       <g
-        transform="translate(12 11) scale(1)"
+        transform="translate(9.6 9.6) scale(1.2)"
         fill="none"
         stroke={ink}
-        strokeWidth="1.7"
+        strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
         color={ink}

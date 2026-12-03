@@ -122,10 +122,13 @@ export function Footer() {
         <div className="col-span-2 sm:col-span-1 lg:col-span-3">
           <ColumnHeading>Contact us</ColumnHeading>
 
+          {/* Gold tiles, asked for by name. The icon defaults are the tones
+              that survive a light page, and this band is near-black: the
+              default bronze is only 3.4 against it where gold is 9.3. */}
           <ul className="tap-list mt-4 space-y-3 text-sm">
             <li>
               <a href={`tel:${seo.site.phone}`} className="flex items-center gap-3 transition hover:text-gold">
-                <Icon3d name="phone" size={38} />
+                <Icon3d name="phone" size={38} tone="gold" />
                 {readablePhone(seo.site.phone)}
               </a>
             </li>
@@ -144,14 +147,14 @@ export function Footer() {
 
             <li>
               <a href={`mailto:${seo.site.email}`} className="flex items-center gap-3 transition hover:text-gold">
-                <Icon3d name="mail" size={38} />
+                <Icon3d name="mail" size={38} tone="gold" />
                 {seo.site.email}
               </a>
             </li>
           </ul>
 
           <div className="mt-4 flex items-start gap-3">
-            <Icon3d name="pin" size={38} />
+            <Icon3d name="pin" size={38} tone="gold" />
             <address className="text-sm not-italic leading-relaxed">
               {f.address.map((line) => (
                 <span key={line} className="block">

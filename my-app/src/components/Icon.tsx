@@ -57,15 +57,19 @@ const FILLED: ReadonlySet<IconName> = new Set<IconName>(['dot']);
 export function Icon({
   name,
   size = 20,
-  strokeWidth = 1.6,
+  strokeWidth = 1.9,
   className,
 }: {
   name: string | undefined;
   size?: number;
   /**
    * Heavier than the default where the icon has to hold its own: on a
-   * photograph, or inside a badge that is bigger than the glyph. A 1.6
-   * hairline at 20px reads as a scratch over a busy picture.
+   * photograph, or inside a badge that is bigger than the glyph.
+   *
+   * The default was 1.6, which at 20px is a hairline -- next to Poppins at
+   * 700, which is what these sit beside everywhere, the icon read as a faint
+   * sketch of itself rather than as part of the line. 1.9 matches the weight
+   * of the type it keeps company with.
    */
   strokeWidth?: number;
   className?: string;
