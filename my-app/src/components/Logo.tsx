@@ -23,8 +23,15 @@ import { LOGO_FALLBACK } from './BrandPanel';
  *
  * The monogram and the old wordmark stay as the fallback for a site with no
  * logo at all, which is what this was before the owner sent one.
+ *
+ * `lazy` is for the copy in the footer. Same component, same addresses and
+ * the same `sizes`, deliberately: declare a different width there and the
+ * browser picks a different rung off the ladder and fetches a second file for
+ * a mark it already has. Matching the header means the footer's logo is a
+ * cache hit and costs nothing -- but it is below the fold on every page, so
+ * it must not also claim high priority and eager loading.
  */
-export function Logo({ onClick }: { onClick?: () => void }) {
+export function Logo({ onClick, lazy = false }: { onClick?: () => void; lazy?: boolean }) {
   // An upload replaces it; until then, the file the owner supplied.
   const uploaded = useSiteImage('logo');
   const logo = uploaded ?? LOGO_FALLBACK;
@@ -87,8 +94,9 @@ export function Logo({ onClick }: { onClick?: () => void }) {
           sizes={sources ? '(min-width: 640px) 110px, 83px' : undefined}
           alt={seo.site.name}
           // The one picture above the fold on every page, so it is not left to
-          // be discovered late.
-          fetchPriority="high"
+          // be discovered late. The footer's copy is the opposite case.
+          fetchPriority={lazy ? undefined : 'high'}
+          loading={lazy ? 'lazy' : undefined}
           decoding="async"
           width={1209}
           height={705}
