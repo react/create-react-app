@@ -49,7 +49,12 @@ const ICONS = {
  */
 function Spec({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
-    <div className="flex items-center gap-2 rounded-lg border border-line border-l-[3px] border-l-gold bg-cream/60 px-2.5 py-1.5">
+    // No box. Four of them boxed was 76 points of a card that is mostly
+    // this -- a bordered, filled, gold-ruled plate around two words, four
+    // times over, directly under a photograph and above a price. The gold
+    // mark is enough to find them by, and without the plates the same four
+    // facts take 46.
+    <div className="flex items-center gap-1.5">
       <svg
         aria-hidden="true"
         width="15"
@@ -87,7 +92,9 @@ export function CarCard({ car, offstage = false }: { car: Car; offstage?: boolea
   const label = `${car.brand} ${car.name}`;
   const photo = carPhoto(car);
   const terms = [
-    car.kmLimitPerDay > 0 ? `${car.kmLimitPerDay} km/day included` : null,
+    // "included" was true and cost a line: at this width the three terms
+    // wrapped, and a second row of 12px grey is not what the word bought.
+    car.kmLimitPerDay > 0 ? `${car.kmLimitPerDay} km/day` : null,
     car.extraKmRate > 0 ? `${inr(car.extraKmRate)}/km after` : null,
     car.deposit > 0 ? `${inr(car.deposit)} deposit` : null,
   ].filter((t): t is string => t !== null);
@@ -102,6 +109,11 @@ export function CarCard({ car, offstage = false }: { car: Car; offstage?: boolea
       data-lift=""
       className="flex h-full flex-col overflow-hidden rounded-[14px] border border-line bg-white shadow-[0_10px_30px_rgba(60, 42, 12,0.08)]"
     >
+      {/* The ratio is declared here and has to be obeyed here. It said 16/9
+          and drew 16/10, because aspect-ratio yields to whatever the content
+          inside makes the box -- so the picture was 23 points taller than the
+          card asked for, on every card on the site. Pinning the frame to the
+          box settles it. */}
       <div className="relative aspect-[16/9] bg-cream">
         {/* No photograph yet falls through to the drawing the rest of the
             site uses, not a grey initial: a card with a picture on it reads
@@ -109,7 +121,7 @@ export function CarCard({ car, offstage = false }: { car: Car; offstage?: boolea
             page that failed to load. */}
         <SectionArt
           name="/cars"
-          className="h-full"
+          className="absolute inset-0 h-full w-full"
           photo={photo}
           alt={photo ? label : undefined}
           // Measured: 334 wide on a phone, 382 at 768, never more than 382 on
@@ -130,7 +142,7 @@ export function CarCard({ car, offstage = false }: { car: Car; offstage?: boolea
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col px-5 py-4">
+      <div className="flex flex-1 flex-col px-5 py-3.5">
         <h3 className="text-lg font-bold text-navy">{car.name}</h3>
         <p className="mt-0.5 text-[13px] font-semibold text-ink-faint">
           {car.brand}
@@ -141,7 +153,7 @@ export function CarCard({ car, offstage = false }: { car: Car; offstage?: boolea
             same four appear in the same two corners on every card, so two
             cars are compared by looking at one spot twice instead of reading
             both. */}
-        <dl className="mt-3 grid grid-cols-2 gap-1.5">
+        <dl className="mt-2.5 grid grid-cols-2 gap-x-3 gap-y-2">
           <Spec icon={ICONS.seats} label="Seats" value={`${car.seats} seats`} />
           <Spec icon={ICONS.fuel} label="Fuel" value={car.fuel} />
           <Spec icon={ICONS.gear} label="Transmission" value={car.transmission} />
@@ -153,7 +165,7 @@ export function CarCard({ car, offstage = false }: { car: Car; offstage?: boolea
             — deposit": three dashes in a row, which looks like the page is
             broken rather than like figures nobody has entered yet. */}
         {terms.length > 0 ? (
-          <p className="mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-ink-faint">
+          <p className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-faint">
             {terms.map((t, n) => (
               <span key={t} className="contents">
                 {/* A gold hairline rather than an interpunct, matching the
@@ -183,9 +195,15 @@ export function CarCard({ car, offstage = false }: { car: Car; offstage?: boolea
             {/* A band when the panel carries an upper rate, one figure
                 otherwise -- dailyRate decides, so this card and the tariff
                 table can never disagree about the price. */}
-            <p className="text-xl leading-none font-bold text-navy sm:text-2xl">{dailyRate(car)}</p>
+            <p className="text-xl leading-none font-bold whitespace-nowrap text-navy sm:text-2xl">
+              {dailyRate(car)}
+            </p>
+            {/* Under the figure, not beside it. Beside it was tried and is
+                16 points cheaper, but "₹10,000 – ₹12,000" at this size plus
+                a suffix plus the Book button is wider than the card: the
+                button went off the right edge. The line stays. */}
             {car.rateDaily > 0 ? (
-              <p className="mt-1 text-[11px] font-semibold tracking-wide text-ink-faint uppercase">
+              <p className="mt-0.5 text-[11px] font-semibold tracking-wide text-ink-faint uppercase">
                 per day
               </p>
             ) : null}
