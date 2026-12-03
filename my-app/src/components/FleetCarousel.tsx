@@ -28,17 +28,23 @@ const WINGS = 2;
 /**
  * How long each car holds the front, in milliseconds.
  *
- * Set by the owner, who watched it on his own phone and wanted it quicker.
- * It is up here rather than buried in the timer because it is the one number
- * in this file anybody is likely to want to change.
+ * Set by the owner, who watched it on his own phone and wanted it quicker --
+ * three seconds first, and now half of that. It is up here rather than buried
+ * in the timer because it is the one number in this file anybody is likely to
+ * want to change.
  *
- * It is faster than a card this full really wants -- there is a name, four
- * specs, a kilometre limit and two prices on it, and three seconds is not
- * long enough to read all of that. What makes it defensible is that it stops
- * dead the moment anybody touches it, so a visitor who wants to read one is
- * never fighting the clock.
+ * It is faster than a card this full really wants. There is a name, four
+ * specs, a kilometre limit and two prices on it, and the slide itself takes
+ * 450ms of this -- so each car is still for about a second, and the fan is
+ * moving a third of the time rather than a seventh. Nobody reads two prices
+ * in a second.
+ *
+ * What makes it defensible is that it stops dead the moment anybody touches
+ * it: one click, swipe or arrow key and it never moves again, so a visitor
+ * who wants to read one is never fighting the clock. It also never starts
+ * for somebody who has asked their phone to stop animating things.
  */
-const DWELL = 3000;
+const DWELL = 1500;
 
 interface FleetCarouselProps {
   cars: Car[];
@@ -127,9 +133,9 @@ export function FleetCarousel({ cars, moreHref, moreLabel }: FleetCarouselProps)
    *  - prefers-reduced-motion. Somebody who has asked their phone to stop
    *    animating things has asked this too, and a carousel that moves by
    *    itself is the clearest case of it.
-   *  - Being off screen, or in a background tab. A timer firing every six
-   *    seconds against a fan of transformed cards nobody is looking at is
-   *    battery spent on nothing.
+   *  - Being off screen, or in a background tab. A timer firing twice a
+   *    second against a fan of transformed cards nobody is looking at is
+   *    battery spent on nothing, and it matters more the quicker it runs.
    *  - The keyboard focus being inside it. Advancing then would move the
    *    focused link offstage and out of the tab order while somebody is on
    *    it, which loses their place entirely.
@@ -139,7 +145,7 @@ export function FleetCarousel({ cars, moreHref, moreLabel }: FleetCarouselProps)
    * a desktop you move the pointer towards whatever you are looking at, so
    * the one person actually watching the cars was the one person who never
    * saw them change. Measured on the live site -- cursor away, three
-   * advances at 2999 and 3000ms; cursor on it, none at all.
+   * advances one DWELL apart; cursor on it, none at all.
    *
    * The cost is that a card can change while somebody is reading it with the
    * mouse over it. One click, swipe or arrow stops it for good, which is the
