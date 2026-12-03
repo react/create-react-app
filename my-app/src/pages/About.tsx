@@ -27,55 +27,26 @@ import { readablePhone } from '../lib/phone';
  * replacing is the opening line, with how this business actually started.
  */
 
-/* Drawn rather than an icon font: four glyphs are a few hundred bytes of
-   markup here, and a font is a request, a fallback and a flash. */
 const RENTS = [
   {
     to: '/services#cars',
     title: 'Self drive cars',
     body: 'Hatchbacks to 7 seaters. You drive.',
-    icon: (
-      <>
-        <path d="M4 14.5h16" />
-        <path d="M5.5 14.5l1.6-4.3A2 2 0 0 1 9 8.9h6a2 2 0 0 1 1.9 1.3l1.6 4.3" />
-        <circle cx="7.6" cy="17.6" r="1.4" />
-        <circle cx="16.4" cy="17.6" r="1.4" />
-      </>
-    ),
   },
   {
     to: '/services#bikes',
     title: 'Bikes and scooters',
     body: 'By the hour, the day or the week.',
-    icon: (
-      <>
-        <circle cx="6" cy="16.5" r="3.2" />
-        <circle cx="18" cy="16.5" r="3.2" />
-        <path d="M6 16.5l3.5-6h5l3.5 6" />
-        <path d="M9.5 10.5H8" />
-      </>
-    ),
   },
   {
     to: '/services#wedding-cars',
     title: 'Wedding cars',
     body: 'Decorated, on time, for the day it matters.',
-    icon: (
-      <>
-        <path d="M12 20.5s-7-4.2-7-9A3.6 3.6 0 0 1 12 9.4 3.6 3.6 0 0 1 19 11.5c0 4.8-7 9-7 9z" />
-      </>
-    ),
   },
   {
     to: '/services#tourist-vehicles',
     title: 'Tourist vehicles',
     body: 'With a driver, for groups and sightseeing.',
-    icon: (
-      <>
-        <circle cx="12" cy="7.5" r="3.1" />
-        <path d="M5.5 20a6.5 6.5 0 0 1 13 0" />
-      </>
-    ),
   },
 ];
 
@@ -93,28 +64,6 @@ const STEPS = [
     body: 'Deposit returned, less extra KM or damage. Nothing new at the end.',
   },
 ];
-
-function Glyph({ children }: { children: React.ReactNode }) {
-  return (
-    <span
-      aria-hidden="true"
-      className="grid size-11 shrink-0 place-items-center rounded-full border border-gold/35 bg-gold/10 text-gold-deep"
-    >
-      <svg
-        width="22"
-        height="22"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        {children}
-      </svg>
-    </span>
-  );
-}
 
 export function About() {
   return (
@@ -151,7 +100,6 @@ export function About() {
                   to={r.to}
                   className="card-lift group flex h-full flex-col gap-3 rounded-[14px] border border-line bg-white p-5 shadow-[0_10px_30px_rgba(60, 42, 12,0.06)] transition hover:border-gold/60"
                 >
-                  <Glyph>{r.icon}</Glyph>
                   <span className="text-[17px] font-bold text-navy">{r.title}</span>
                   <span className="text-[14.5px] leading-relaxed text-ink-dim">{r.body}</span>
                   <span className="mt-auto inline-flex items-center gap-1.5 pt-1 text-sm font-semibold text-gold-deep">

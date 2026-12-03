@@ -1,7 +1,6 @@
 import { Link } from './SiteLink';
 import { useHome, useSiteImageLookup } from '../content';
 import { Reveal } from './Reveal';
-import { Icon } from './Icon';
 import { Reviews } from './Reviews';
 import { CircleBadge } from './CircleBadge';
 import { imageSrcSet } from '../lib/images';
@@ -156,13 +155,7 @@ export function WhyUs() {
             {items.map((item, i) => (
               <li key={item.title}>
                 <Reveal delay={i * 70}>
-                  <div className="why-claim flex gap-4 rounded-[14px] bg-white p-4 sm:p-5">
-                    <span
-                      aria-hidden="true"
-                      className="grid size-11 shrink-0 place-items-center rounded-xl bg-gold/12 text-gold-deep"
-                    >
-                      <Icon name={item.icon} size={22} />
-                    </span>
+                  <div className="why-claim rounded-[14px] bg-white p-4 sm:p-5">
                     <div className="min-w-0">
                       <h3 className="text-[17px] leading-snug font-bold text-navy">
                         {item.title}

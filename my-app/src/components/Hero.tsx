@@ -1,7 +1,6 @@
 import { useHome, useSiteImage } from '../content';
 import { ContentLink } from './ContentLink';
 import { Chooser } from './Chooser';
-import { Icon } from './Icon';
 
 export function Hero() {
   const home = useHome();
@@ -134,27 +133,25 @@ export function Hero() {
                 sentence that makes the claim, before the buttons that ask
                 for the click. The panel's words and the panel's numbers --
                 a figure in a component is a figure nobody can correct
-                without a deploy, and these are the ones that go stale. */}
+                without a deploy, and these are the ones that go stale.
+
+                The figures alone. Each one used to carry a gold badge with a
+                drawing in it -- a person beside "1000+ customers", a car
+                beside "20+ cars and bikes" -- and the drawing said nothing
+                the number and its label had not already said. Three gold
+                boxes directly above the one gold button is also three things
+                competing with the thing the banner is asking you to press.
+                The `icon` field is still in the panel's copy, unread, so the
+                badges can come back without anyone retyping anything. */}
             {stats.length > 0 ? (
-              <ul data-hero-item="" style={{ ['--hero-delay' as string]: '300ms' }} className="hero-stats mt-8 grid grid-cols-3 gap-x-3 gap-y-4 sm:flex sm:flex-wrap sm:items-center sm:gap-x-6">
+              <ul data-hero-item="" style={{ ['--hero-delay' as string]: '300ms' }} className="hero-stats mt-8 grid grid-cols-3 gap-x-3 gap-y-4 sm:flex sm:flex-wrap sm:items-center sm:gap-x-11">
                 {stats.map((s) => (
-                  <li key={s.label} className="hero-stat flex flex-col items-start gap-1.5 sm:flex-row sm:items-center sm:gap-2.5">
-                    {/* The icon names a drawing; an unknown one is a dot
-                        rather than a gap, so a typo in the panel cannot
-                        leave a hole in the row. */}
-                    <span
-                      aria-hidden="true"
-                      className="hero-stat-badge grid shrink-0 place-items-center text-gold-light"
-                    >
-                      <Icon name={s.icon} strokeWidth={2} />
+                  <li key={s.label} className="hero-stat">
+                    <span className="block text-lg leading-none font-bold text-white min-[420px]:text-xl sm:text-2xl">
+                      {s.figure}
                     </span>
-                    <span>
-                      <span className="block text-lg leading-none font-bold text-white min-[420px]:text-xl sm:text-2xl">
-                        {s.figure}
-                      </span>
-                      <span className="mt-1 block text-[12px] leading-tight font-medium text-white/65 sm:text-[12.5px]">
-                        {s.label}
-                      </span>
+                    <span className="mt-1 block text-[12px] leading-tight font-medium text-white/65 sm:text-[12.5px]">
+                      {s.label}
                     </span>
                   </li>
                 ))}

@@ -3,7 +3,6 @@ import { RAIL_REPEAT, useRailCrawl } from '../lib/useRailCrawl';
 import { useHome } from '../content';
 import { Reveal } from './Reveal';
 import { SectionArt } from './art/SectionArt';
-import { Icon } from './Icon';
 import { hasScene } from './art/scenes';
 import { serviceHref } from '../lib/serviceAnchor';
 
@@ -60,17 +59,9 @@ export function Services({ showHeading = true }: { showHeading?: boolean }) {
             six headings below the fold of the card -- so the rail read as a
             gallery rather than as a list of what the business does. */}
         <div className="flex flex-1 flex-col p-5 pb-3">
-          <div className="flex items-start gap-3">
-            <span
-              aria-hidden="true"
-              className="grid size-10 shrink-0 place-items-center rounded-xl bg-gold/12 text-gold-deep transition group-hover:bg-gold/20"
-            >
-              <Icon name={s.icon} size={21} />
-            </span>
-            <CardHeading className="pt-1.5 text-[17px] leading-snug font-bold text-navy">
-              {s.title}
-            </CardHeading>
-          </div>
+          <CardHeading className="text-[17px] leading-snug font-bold text-navy">
+            {s.title}
+          </CardHeading>
 
           <p className="mt-3 text-sm leading-relaxed text-ink-dim">{s.body}</p>
 
