@@ -90,23 +90,38 @@ export function WhyUs() {
         className={`mx-auto grid max-w-[86rem] gap-10 px-5 sm:px-8 md:grid-cols-2 md:items-center md:gap-8 lg:gap-12 lg:px-12 ${
           hasReviews
             ? 'lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] xl:grid-cols-[minmax(0,0.8fr)_minmax(0,1.1fr)_minmax(0,0.85fr)]'
-            : 'lg:grid-cols-2 lg:items-center'
+            : 'lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:items-center'
         }`}
       >
         {/* The photographs. Two columns of frames offset against each other,
             which is what stops a grid of snapshots reading as a contact
-            sheet. The odd ones sit a little lower. */}
+            sheet. The odd ones sit a little lower.
+
+            Square and capped, not tall and as wide as the column. Six 3:4
+            frames at the column's full width made a block 772px tall on a
+            phone and 1352px at 1440 -- a screenful of snapshots before the
+            three claims that are what the section actually says, and on the
+            wide screens the collage was setting the height of the section
+            rather than the words were. A square also crops these photographs
+            less: they are landscape to begin with, so 3:4 was cutting the
+            sides off every one of them.
+
+            The cap is what makes the pictures cheap as well as short. A frame
+            no wider than ~200 points means 400 is a dense screen's worth,
+            where 276 and 300 point frames were asking for 600 and six of
+            those is 173 KB. */}
         <Reveal className="order-2 lg:order-1">
-          <div className="relative">
+          <div className="relative mx-auto max-w-[25rem]">
           <ul className="why-collage grid grid-cols-2 gap-3 sm:gap-4">
             {collage.map((src, i) => (
-              <li key={src} className={i % 2 === 1 ? 'mt-6 sm:mt-10' : ''}>
+              <li key={src} className={i % 2 === 1 ? 'mt-5 sm:mt-7' : ''}>
                 <img
                   src={src}
-                  // Measured: 169 on a phone, 344 at 768, 300 from 1440 up.
-                  // Twice the largest is 600, and these are stored at 1200.
-                  srcSet={imageSrcSet(src, 600)}
-                  sizes="(min-width: 1280px) 310px, (min-width: 1024px) 230px, 45vw"
+                  // Measured: 169 on a phone, 160 at 768, 192 from 1024 up.
+                  // Twice the largest is under 400, and these are stored at
+                  // 1200 -- offering 600 only let a 3x phone take it.
+                  srcSet={imageSrcSet(src, 400)}
+                  sizes="(min-width: 1024px) 192px, 45vw"
                   // Decorative: every one of them is a photograph of the
                   // fleet or the people, and the three claims beside them
                   // are what the section actually says. Describing six
@@ -116,7 +131,7 @@ export function WhyUs() {
                   aria-hidden="true"
                   loading="lazy"
                   decoding="async"
-                  className="why-photo aspect-3/4 w-full rounded-[14px] object-cover"
+                  className="why-photo aspect-square w-full rounded-[14px] object-cover"
                 />
               </li>
             ))}

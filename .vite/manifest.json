@@ -1,6 +1,6 @@
 {
-  "_PageHeader-2L2jbcsY.js": {
-    "file": "assets/PageHeader-2L2jbcsY.js",
+  "_PageHeader-DKlqdAMV.js": {
+    "file": "assets/PageHeader-DKlqdAMV.js",
     "name": "PageHeader",
     "imports": [
       "index.html"
@@ -15,7 +15,7 @@
     "name": "towns"
   },
   "index.html": {
-    "file": "assets/index-DlqjE_bS.js",
+    "file": "assets/index-CuYLkY16.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -32,113 +32,113 @@
       "src/pages/Post.tsx"
     ],
     "css": [
-      "assets/index-C6aeyo5i.css"
+      "assets/index-CmVUccwb.css"
     ]
   },
   "src/pages/About.tsx": {
-    "file": "assets/About-DPcFLdeO.js",
+    "file": "assets/About-D3hOwH7a.js",
     "name": "About",
     "src": "src/pages/About.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
       "_towns-B7ospffZ.js",
-      "_PageHeader-2L2jbcsY.js"
+      "_PageHeader-DKlqdAMV.js"
     ]
   },
   "src/pages/Blog.tsx": {
-    "file": "assets/Blog-LX0WDXgu.js",
+    "file": "assets/Blog-Dkk8ucIx.js",
     "name": "Blog",
     "src": "src/pages/Blog.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_PageHeader-2L2jbcsY.js",
+      "_PageHeader-DKlqdAMV.js",
       "_posts-CG6Z1P4b.js"
     ]
   },
   "src/pages/CarRentalAreas.tsx": {
-    "file": "assets/CarRentalAreas-tKAEKycC.js",
+    "file": "assets/CarRentalAreas-DDf44E1J.js",
     "name": "CarRentalAreas",
     "src": "src/pages/CarRentalAreas.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
       "_towns-B7ospffZ.js",
-      "_PageHeader-2L2jbcsY.js"
+      "_PageHeader-DKlqdAMV.js"
     ]
   },
   "src/pages/Contact.tsx": {
-    "file": "assets/Contact-B_YO8MgZ.js",
+    "file": "assets/Contact-D0P6k1np.js",
     "name": "Contact",
     "src": "src/pages/Contact.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_PageHeader-2L2jbcsY.js"
+      "_PageHeader-DKlqdAMV.js"
     ]
   },
   "src/pages/NotFound.tsx": {
-    "file": "assets/NotFound-CsxzugT7.js",
+    "file": "assets/NotFound-bxuM7sue.js",
     "name": "NotFound",
     "src": "src/pages/NotFound.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_PageHeader-2L2jbcsY.js"
+      "_PageHeader-DKlqdAMV.js"
     ]
   },
   "src/pages/Places.tsx": {
-    "file": "assets/Places-CVzoS-mA.js",
+    "file": "assets/Places-D3HmIlc2.js",
     "name": "Places",
     "src": "src/pages/Places.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_PageHeader-2L2jbcsY.js"
+      "_PageHeader-DKlqdAMV.js"
     ]
   },
   "src/pages/Post.tsx": {
-    "file": "assets/Post-CMslPCUh.js",
+    "file": "assets/Post-RS69L8lc.js",
     "name": "Post",
     "src": "src/pages/Post.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_PageHeader-2L2jbcsY.js",
+      "_PageHeader-DKlqdAMV.js",
       "_posts-CG6Z1P4b.js",
       "src/pages/NotFound.tsx"
     ]
   },
   "src/pages/Services.tsx": {
-    "file": "assets/Services-C4x4tAku.js",
+    "file": "assets/Services-k_kTpMTc.js",
     "name": "Services",
     "src": "src/pages/Services.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_PageHeader-2L2jbcsY.js"
+      "_PageHeader-DKlqdAMV.js"
     ]
   },
   "src/pages/Tariff.tsx": {
-    "file": "assets/Tariff-C8UfLMqY.js",
+    "file": "assets/Tariff-QtSGM-Se.js",
     "name": "Tariff",
     "src": "src/pages/Tariff.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_PageHeader-2L2jbcsY.js"
+      "_PageHeader-DKlqdAMV.js"
     ]
   },
   "src/pages/Town.tsx": {
-    "file": "assets/Town-24xk2kJT.js",
+    "file": "assets/Town-BSCvWz1a.js",
     "name": "Town",
     "src": "src/pages/Town.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
       "_towns-B7ospffZ.js",
-      "_PageHeader-2L2jbcsY.js",
+      "_PageHeader-DKlqdAMV.js",
       "src/pages/NotFound.tsx"
     ]
   }
