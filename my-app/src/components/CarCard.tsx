@@ -121,7 +121,7 @@ export function CarCard({ car, offstage = false }: { car: Car; offstage?: boolea
             page that failed to load. */}
         <SectionArt
           name="/cars"
-          className="absolute inset-0 h-full w-full"
+          className="art-fill"
           photo={photo}
           alt={photo ? label : undefined}
           // Measured: 334 wide on a phone, 382 at 768, never more than 382 on

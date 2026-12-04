@@ -2238,6 +2238,24 @@ footer {
   height: 100%;
 }
 
+/* And where the box's own height comes from an aspect-ratio rather than from
+   anything inside it, the frame has to be taken out of flow to obey it.
+   A percentage height against an aspect-ratio parent is indefinite, so
+   `height: 100%` above resolves to auto and the frame falls back to the
+   photograph's own proportions. That is how a card header that declared
+   16/9 drew 16/10 on every car on the site: the pictures are stored 16/10,
+   and the frame was taking its shape from them rather than from the card.
+   position: absolute gives it a containing block with a resolved height,
+   and the declared ratio wins. It has to be a rule here rather than a
+   utility on the element, because .art-frame sets position: relative and
+   wins against Tailwind's .absolute. */
+.art-frame.art-fill {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  aspect-ratio: auto;
+}
+
 /* The drawn banner fades into the navy on its left edge, so the illustration
    reads as part of the band rather than as a rectangle pasted onto it. */
 .banner-art {
